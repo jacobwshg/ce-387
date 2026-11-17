@@ -85,7 +85,6 @@ void bit_reversal( const Complex *in, Complex *out, const unsigned int N )
 			i_cpy >>= 1;
 		}
 		bit_reversal_table[ i ] = j;
-		//std::cout << (i == 0 ? "[" : ",") << bit_reversal_table[i] << (i == N-1 ? "]\n" : "");
 		printf( "%s%d%s\n", ( i == 0 ? "[" : "," ), bit_reversal_table[ i ], ( i == N-1 ? "]\n" : "" ) );
 	}
 
@@ -180,6 +179,7 @@ void fft( Complex *in, Complex *out, const unsigned int N )
 		{
 			fprintf( stderr, "Failed to allocate results cache\n" );
 			fft_cleanup( x, ctable, STAGES );
+			return;
 		}
 	}
 
@@ -192,6 +192,7 @@ void fft( Complex *in, Complex *out, const unsigned int N )
 		{
 			fprintf( stderr, "Failed to allocate twiddle cache" );
 			fft_cleanup( x, ctable, STAGES );
+			return;
 		}
 	}
 
