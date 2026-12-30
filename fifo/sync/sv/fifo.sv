@@ -25,7 +25,7 @@ module fifo #(
 	logic empty_next, empty_r;
 
 	always_ff @ ( posedge clk )
-	begin: wr_meta_proc
+	begin: proc_wr_ctrl
 		if ( rst )
 		begin
 			wr_addr_r <= 'h0;
@@ -36,15 +36,15 @@ module fifo #(
 			wr_addr_r <= wr_addr_next;
 			full_r <= full_next;
 		end
-	end: wr_meta_proc
+	end  : proc_wr_ctrl
 
 	always_ff @ ( posedge clk )
-	begin: wr_proc
+	begin: proc_write
 		if ( !full_r && wr_en )
 		begin
 			mem[ wr_addr_r[ ADDR_WIDTH-1:0 ] ] <= din;
 		end
-	end: wr_proc
+	end  : proc_write
 
 	assign wr_addr_next = wr_addr_r + ( ( !full_r && wr_en ) ? 1'h1 : 1'h0 );
 	assign full_next = (
@@ -55,7 +55,7 @@ module fifo #(
 	assign full = full_r;
 
 	always_ff @ ( posedge clk )
-	begin: rd_proc
+	begin: proc_read
 		if ( rst )
 		begin
 			rd_addr_r <= 'h0;
@@ -66,7 +66,7 @@ module fifo #(
 			rd_addr_r <= rd_addr_next;
 			empty_r <= empty_next; 
 		end
-	end: rd_proc
+	end  : proc_read
 
 	assign rd_addr_next = rd_addr_r + ( ( !empty_r && rd_en ) ? 1'h1 : 1'h0 );
 	assign empty_next = ( rd_addr_next === wr_addr_r );
